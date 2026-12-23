@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1730">
+    <meta name="description" content="Catalogue des cours de sécurité électronique de TurboOctet S.A.S. App.">
+    <title>Catalogue des cours — TurboOctet S.A.S.</title>
+    <link rel="stylesheet" href="catalogue.css">
+    <link rel="stylesheet" href="motion.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth-guard.js"></script>
+    <script src="catalogue.js" defer></script>
+    
+
+<!-- Base des contenus pédagogiques -->
+<script src="cours-data.js" defer></script>
+<script src="cours-contenu.js" defer></script>
+
+<!-- Gestion du catalogue et du lecteur -->
+<script src="catalogue-page.js" defer></script>
+    <script src="navigation.js" defer></script>
+</head>
+<body class="d2-body">
+    <div class="d2-app-container">
+        <header class="d2-header">
+            <a href="index.html" class="d2-btn-back" aria-label="Retour à l'accueil">←</a>
+            <div class="d2-header-titles">
+                <p class="d2-eyebrow">TurboOctet S.A.S. App</p>
+                <h1 class="d2-page-title">Catalogue des cours</h1>
+                <p class="d2-page-subtitle">Programme de sécurité électronique</p>
+            </div>
+            <span class="d2-header-mark" aria-hidden="true">TO</span>
+        </header>
+
+        <main>
+            <section id="view-catalogue" class="d2-view active" aria-label="Liste des cours">
+                <div class="d2-intro-panel">
+                    <div>
+                        <span class="d2-section-label">VOTRE PROGRAMME</span>
+                        <h2>Apprendre étape par étape</h2>
+                        <p>Choisissez un chapitre ou recherchez directement une notion.</p>
+                    </div>
+                    <div class="d2-book-icon" aria-hidden="true">⌘</div>
+                </div>
+
+                <div class="d2-toolbar">
+                    <label class="d2-search-box" for="search-input">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="search-input" placeholder="Rechercher une leçon…" autocomplete="off" aria-controls="catalogue-list">
+                        <kbd>/</kbd>
+                    </label>
+                    <p id="results-count" class="d2-results-count" role="status" aria-live="polite">Chargement du programme…</p>
+                </div>
+
+                <div id="catalogue-list" aria-live="polite">
+                    <p class="d2-loading">Chargement du programme…</p>
+                </div>
+            </section>
+
+            <section id="view-lesson" class="d2-view" aria-label="Détail de la leçon" hidden>
+                <button class="d2-back-list" id="btn-back-list" type="button">← Retour au catalogue</button>
+                <article id="lesson-detail" class="d2-lesson-detail"></article>
+            </section>
+        </main>
+
+        <footer class="d2-footer">
+            <span>TurboOctet S.A.S. App</span>
+            <span>Formation · Technologie · Sécurité</span>
+        </footer>
+    </div>
+</body>
+</html>

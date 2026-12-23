@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1730">
+  <title>Ouverture du catalogue — TurboOctet</title>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const rawId = params.get('id');
+      const target = new URL('catalogue.html', location.href);
+      if (rawId && /^\d+$/.test(rawId)) target.hash = `lecon-${Number(rawId)}`;
+      location.replace(target.href);
+    })();
+  </script>
+</head>
+<body>
+  <p>Ouverture du catalogue des cours…</p>
+  <p><a href="catalogue.html">Accéder au catalogue</a></p>
+</body>
+</html>

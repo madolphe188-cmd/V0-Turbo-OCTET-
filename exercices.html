@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1730">
+    <title>Exercices & simulations — TurboOctet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="motion.css">
+    <script src="navigation.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <div class="app-container page-layout">
+        <header class="page-header">
+            <a href="index.html" class="btn-back" aria-label="Retour à l'accueil">←</a>
+            <div class="header-titles">
+                <p class="page-kicker">TurboOctet S.A.S. App</p>
+                <h1 class="page-title">Exercices & simulations</h1>
+                <p class="page-subtitle">Mettez en pratique les notions étudiées en cours.</p>
+            </div>
+        </header>
+        <main class="page-content">
+            <p class="exercise-intro">Les simulateurs 01, 02 et 03 sont disponibles. Les autres activités seront ajoutées progressivement.</p>
+            <div class="lessons-grid">
+
+                <!-- SIMULATEUR 01 — DISPONIBLE -->
+                <a class="lesson-card exercise-card exercise-card--available" href="turbooctet-simulateur-01/index.html">
+                    <span class="lesson-number">Simulateur 01</span>
+                    <h2 class="lesson-title">Calcul de focale : F = (h × D) / H</h2>
+                    <div class="lesson-footer">
+                        <span class="status-badge available">Disponible</span>
+                    </div>
+                    <p class="exercise-cta">Ouvrir le simulateur →</p>
+                </a>
+
+                <a class="lesson-card exercise-card exercise-card--available" href="turbooctet-simulateur-02/index.html">
+                    <span class="lesson-number">Simulateur 02</span>
+                    <h2 class="lesson-title">Boucle NF avec résistance de fin de ligne</h2>
+                    <div class="lesson-footer"><span class="status-badge available">Disponible</span></div>
+                    <p class="exercise-cta">Ouvrir le simulateur →</p>
+                </a>
+
+                <a class="lesson-card exercise-card exercise-card--available" href="turbooctet-simulateur-03/index.html">
+                    <span class="lesson-number">Simulateur 03</span>
+                    <h2 class="lesson-title">Câblage 6 fils vers 4 fils</h2>
+                    <div class="lesson-footer"><span class="status-badge available">Disponible</span></div>
+                    <p class="exercise-cta">Ouvrir le simulateur →</p>
+                </a>
+
+                <article class="lesson-card exercise-card">
+                    <span class="lesson-number">Simulateur 04</span>
+                    <h2 class="lesson-title">Comparaison des systèmes coaxial et IP</h2>
+                    <div class="lesson-footer"><span class="status-badge pending">À développer</span></div>
+                    <p class="exercise-soon">Bientôt disponible</p>
+                </article>
+
+                <article class="lesson-card exercise-card">
+                    <span class="lesson-number">Simulateur 05</span>
+                    <h2 class="lesson-title">Lecture et fonctionnement d’un badge RFID</h2>
+                    <div class="lesson-footer"><span class="status-badge pending">À développer</span></div>
+                    <p class="exercise-soon">Bientôt disponible</p>
+                </article>
+
+                <article class="lesson-card exercise-card">
+                    <span class="lesson-number">Simulateur 06</span>
+                    <h2 class="lesson-title">Identification des contacts COM / NF / NO</h2>
+                    <div class="lesson-footer"><span class="status-badge pending">À développer</span></div>
+                    <p class="exercise-soon">Bientôt disponible</p>
+                </article>
+
+                <article class="lesson-card exercise-card">
+                    <span class="lesson-number">Évaluations</span>
+                    <h2 class="lesson-title">QCM et cas pratiques</h2>
+                    <div class="lesson-footer"><span class="status-badge pending">À développer</span></div>
+                    <p class="exercise-soon">Bientôt disponible</p>
+                </article>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

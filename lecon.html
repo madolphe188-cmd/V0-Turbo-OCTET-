@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1730">
+  <title>Ouverture de la leçon — TurboOctet</title>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const rawId = params.get('id');
+      const target = new URL('catalogue.html', window.location.href);
+      if (rawId && /^\d+$/.test(rawId)) target.hash = `lecon-${Number(rawId)}`;
+      window.location.replace(target.href);
+    })();
+  </script>
+</head>
+<body>
+  <p>Ouverture de la leçon…</p>
+  <p><a id="fallback-link" href="catalogue.html">Accéder au catalogue</a></p>
+  <script>
+    const rawId = new URLSearchParams(location.search).get('id');
+    if (rawId && /^\d+$/.test(rawId)) document.getElementById('fallback-link').href += `#lecon-${Number(rawId)}`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+<title id="title">Architecture fonctionnelle d'un système d'alarme</title>
+<desc id="desc">Les détecteurs et dispositifs de commande communiquent avec une centrale. La centrale pilote les avertisseurs et les moyens de transmission. Une alimentation fournit l'énergie au système.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef5ff"/><stop offset="1" stop-color="#f9fbff"/></linearGradient><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4679bd"/></marker></defs>
+<rect width="1000" height="520" rx="28" fill="url(#bg)"/>
+<text x="500" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#18345c">Architecture fonctionnelle</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="48" y="150" width="235" height="120" rx="18" fill="#fff" stroke="#75a4e5" stroke-width="3"/><text x="165" y="190" font-size="22" font-weight="700" fill="#214b80">Détection</text><text x="165" y="222" font-size="16" fill="#53677f">Contacts · mouvements</text><text x="165" y="246" font-size="16" fill="#53677f">Informations d'entrée</text>
+<rect x="382" y="125" width="235" height="170" rx="22" fill="#173f70"/><text x="499" y="185" font-size="25" font-weight="700" fill="#fff">Centrale</text><text x="499" y="219" font-size="16" fill="#d9e8ff">Traitement et décision</text><text x="499" y="246" font-size="16" fill="#d9e8ff">Gestion du système</text>
+<rect x="715" y="85" width="235" height="115" rx="18" fill="#fff" stroke="#e5a24d" stroke-width="3"/><text x="832" y="128" font-size="21" font-weight="700" fill="#87551c">Signalisation</text><text x="832" y="160" font-size="16" fill="#53677f">Avertisseur sonore</text>
+<rect x="715" y="245" width="235" height="115" rx="18" fill="#fff" stroke="#5bb7a7" stroke-width="3"/><text x="832" y="288" font-size="21" font-weight="700" fill="#176b61">Transmission</text><text x="832" y="320" font-size="16" fill="#53677f">Notification · réseau</text>
+<rect x="382" y="375" width="235" height="95" rx="18" fill="#fff" stroke="#9a8bd5" stroke-width="3"/><text x="499" y="412" font-size="21" font-weight="700" fill="#51418b">Alimentation</text><text x="499" y="440" font-size="16" fill="#53677f">Énergie du système</text>
+</g>
+<g fill="none" stroke="#4679bd" stroke-width="4" marker-end="url(#arr)"><path d="M283 210H370"/><path d="M617 175H700"/><path d="M617 245H700"/><path d="M499 375V310"/></g>
+<text x="500" y="500" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#63758e">Schéma de principe — l'architecture réelle dépend des équipements compatibles.</text>
+</svg>

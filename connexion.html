@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1730">
+  <meta name="description" content="Connexion et inscription à TurboOctet S.A.S. App.">
+
+  <title>Connexion — TurboOctet S.A.S. App</title>
+
+  <link rel="stylesheet" href="connexion.css">
+    <link rel="stylesheet" href="motion.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="connexion.js" defer></script>
+    <script src="navigation.js" defer></script>
+</head>
+
+<body class="auth-body">
+
+  <main class="auth-layout">
+
+    <aside class="auth-visual">
+
+      <a class="auth-brand" href="index.html">
+        <span class="brand-icon">TO</span>
+
+        <span>
+          <strong>TurboOctet</strong>
+          <small>S.A.S. APP</small>
+        </span>
+      </a>
+
+      <div class="visual-content">
+
+        <span class="visual-kicker">
+          APPRENDRE · PRATIQUER · PROGRESSER
+        </span>
+
+        <h1>
+          La technologie se maîtrise par la pratique.
+        </h1>
+
+        <p>
+          Retrouvez vos cours, exercices et ressources
+          de formation en sécurité électronique
+          dans un seul espace.
+        </p>
+
+        <div class="visual-features">
+
+          <div>
+            <span class="feature-icon">01</span>
+            <span>
+              <strong>Un parcours structuré</strong>
+              <small>Des chapitres organisés pour apprendre progressivement.</small>
+            </span>
+          </div>
+
+          <div>
+            <span class="feature-icon">02</span>
+            <span>
+              <strong>Des ressources utiles</strong>
+              <small>Cours, révisions et exercices pratiques.</small>
+            </span>
+          </div>
+
+          <div>
+            <span class="feature-icon">03</span>
+            <span>
+              <strong>Un espace personnel</strong>
+              <small>Retrouvez votre compte sur vos appareils.</small>
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="visual-footer">
+        Formation · Technologie · Sécurité
+      </p>
+
+    </aside>
+
+
+    <section class="auth-main" aria-labelledby="auth-title">
+
+      <a class="mobile-brand" href="index.html">
+        <span class="brand-icon">TO</span>
+        <strong>TurboOctet</strong>
+      </a>
+
+      <div class="auth-card">
+
+        <div class="card-heading">
+          <span class="card-eyebrow">
+            VOTRE ESPACE DE FORMATION
+          </span>
+
+          <h2 id="auth-title">Bon retour parmi nous</h2>
+
+          <p id="auth-subtitle">
+            Connectez-vous pour continuer votre apprentissage.
+          </p>
+        </div>
+
+
+        <div id="configuration-notice"
+             class="configuration-notice"
+             hidden>
+
+          <strong>Configuration nécessaire</strong>
+
+          <span>
+            L'authentification n'est pas activée. Pour l'activer, ajoutez l’URL et la clé publique
+            de votre projet Supabase dans <code>supabase-config.js</code>.
+            <a href="index.html">Continuer sans compte</a>.
+          </span>
+
+        </div>
+
+
+        <div class="auth-tabs"
+             id="auth-tabs"
+             role="tablist"
+             aria-label="Type d'accès">
+
+          <button class="auth-tab active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-mode="login">
+            Connexion
+          </button>
+
+          <button class="auth-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-mode="signup">
+            Créer un compte
+          </button>
+
+        </div>
+
+
+        <div id="auth-feedback"
+             class="auth-feedback"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+
+        <form id="auth-form">
+
+          <div class="form-field"
+               id="fullname-field"
+               hidden>
+
+            <label for="full-name">Nom complet</label>
+
+            <input
+              id="full-name"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              placeholder="Votre nom et prénom">
+
+          </div>
+
+
+          <div class="form-field" id="email-field">
+
+            <label for="email">Adresse e-mail</label>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="nom@exemple.com"
+              required>
+
+          </div>
+
+
+          <div class="form-field" id="password-field">
+
+            <div class="label-line">
+              <label for="password">Mot de passe</label>
+              <span id="password-hint">8 caractères minimum</span>
+            </div>
+
+            <div class="password-wrap">
+
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="8"
+                placeholder="Votre mot de passe"
+                required>
+
+              <button
+                class="password-toggle"
+                id="toggle-password"
+                type="button"
+                aria-label="Afficher le mot de passe"
+                aria-pressed="false">
+                Afficher
+              </button>
+
+            </div>
+          </div>
+
+
+          <div class="form-field"
+               id="confirm-field"
+               hidden>
+
+            <label for="confirm-password">
+              Confirmer le mot de passe
+            </label>
+
+            <input
+              id="confirm-password"
+              name="confirmPassword"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="Répétez le mot de passe">
+
+          </div>
+
+
+          <div class="forgot-line" id="forgot-row">
+
+            <button
+              class="text-button"
+              id="forgot-password"
+              type="button">
+              Mot de passe oublié ?
+            </button>
+
+          </div>
+
+
+          <button
+            class="submit-button"
+            id="submit-button"
+            type="submit">
+
+            <span id="submit-label">Se connecter</span>
+            <span aria-hidden="true">→</span>
+
+          </button>
+
+        </form>
+
+
+        <div class="social-area" id="social-area">
+
+          <div class="divider">
+            <span>ou continuer avec</span>
+          </div>
+
+          <div class="social-buttons">
+
+            <button
+              class="social-button"
+              id="google-login"
+              type="button">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4"
+                  d="M21.35 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.24a4.48 4.48 0 0 1-1.95 2.94v2.4h3.16c1.85-1.7 2.9-4.2 2.9-7.17Z"/>
+                <path fill="#34A853"
+                  d="M12 21.6c2.64 0 4.85-.88 6.46-2.4l-3.16-2.4c-.88.59-2 .95-3.3.95-2.53 0-4.68-1.7-5.45-4.02H3.29v2.48A9.75 9.75 0 0 0 12 21.6Z"/>
+                <path fill="#FBBC05"
+                  d="M6.55 13.73A5.86 5.86 0 0 1 6.24 12c0-.6.1-1.18.31-1.73V7.79H3.29A9.75 9.75 0 0 0 2.25 12c0 1.58.38 3.08 1.04 4.21l3.26-2.48Z"/>
+                <path fill="#EA4335"
+                  d="M12 6.25c1.44 0 2.73.5 3.75 1.5l2.81-2.8C16.84 3.4 14.64 2.4 12 2.4a9.75 9.75 0 0 0-8.71 5.39l3.26 2.48C7.32 7.95 9.47 6.25 12 6.25Z"/>
+              </svg>
+
+              Google
+            </button>
+
+
+            <button
+              class="social-button"
+              id="apple-login"
+              type="button">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor"
+                  d="M16.7 12.7c0-2.2 1.8-3.2 1.9-3.3a4.2 4.2 0 0 0-3.3-1.8c-1.4-.1-2.7.8-3.4.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.1 9.3.7 1.1 1.5 2.3 2.6 2.2 1-.1 1.4-.7 2.7-.7s1.7.7 2.8.7 1.8-1.1 2.5-2.2a9.8 9.8 0 0 0 1.1-2.4 3.8 3.8 0 0 1-2.2-4.1ZM14.5 6.2a4 4 0 0 0 .9-2.9 4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-.9 2.8 3.4 3.4 0 0 0 2.7-1.3Z"/>
+              </svg>
+
+              Apple
+            </button>
+
+          </div>
+        </div>
+
+
+        <p class="auth-legal">
+          En continuant, vous acceptez les conditions d’utilisation
+          et la politique de confidentialité de TurboOctet.
+        </p>
+
+      </div>
+
+      <footer class="auth-footer">
+        © <span id="current-year"></span> TurboOctet S.A.S. App
+      </footer>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

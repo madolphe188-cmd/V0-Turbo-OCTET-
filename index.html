@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Simulateur pédagogique 2D pour comprendre les fonctions d'un câblage six fils et une représentation quatre fils autorisée par le fabricant.">
+  <title>Simulateur 03 — Câblage 6 fils vers 4 fils | TurboOctet</title>
+  <link rel="stylesheet" href="simulateur-03.css">
+  <script src="simulateur-03.js" defer></script>
+  <script src="../navigation.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="../auth-guard.js"></script>
+  <link rel="stylesheet" href="../motion.css">
+</head>
+<body>
+  <main class="sim-shell">
+    <header class="topbar">
+      <a class="brand" href="../exercices.html" aria-label="Retour aux exercices"><span class="brand-icon">←</span><span><b>TurboOctet</b><small>Retour aux exercices</small></span></a>
+      <span class="module-pill">SIMULATEUR 03</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">ATELIER INTERACTIF · PREMIÈRE S.A.S.</p>
+      <h1>Comprendre le câblage 6 fils vers 4 fils</h1>
+      <p>Identifie d’abord le rôle des six conducteurs, puis complète un schéma fonctionnel à quatre conducteurs sans perdre la fonction de protection.</p>
+      <div class="hero-tags"><span>Schéma 2D animé</span><span>Fils à classer</span><span>Parcours à relier</span></div>
+    </section>
+
+    <section class="learning-grid">
+      <article class="info-card"><span class="info-icon">🎯</span><div><h2>Objectifs</h2><p>Différencier alimentation, contact d’alarme et autoprotection ; comprendre le principe d’une architecture quatre conducteurs documentée.</p></div></article>
+      <article class="info-card"><span class="info-icon">🛡️</span><div><h2>Règle de sécurité</h2><p>La réduction du nombre de conducteurs ne doit jamais supprimer la surveillance de l’autoprotection. Elle dépend obligatoirement du modèle et de sa notice.</p></div></article>
+    </section>
+
+    <section class="lesson-card">
+      <div class="section-heading"><div><p class="eyebrow">1 · IDENTIFIER</p><h2>À quoi servent les six conducteurs ?</h2><p class="section-lead">Dans cet exemple pédagogique, le détecteur possède trois fonctions séparées.</p></div><span class="step-chip">6 conducteurs</span></div>
+      <div class="wire-board" id="wire-board">
+        <div class="wire-list" aria-label="Conducteurs à identifier">
+          <button class="wire-chip wire-red" data-wire="pplus"><i></i><span><b>Conducteur A</b><small>Marquage du plan : +V</small></span><em>À classer</em></button>
+          <button class="wire-chip wire-black" data-wire="pminus"><i></i><span><b>Conducteur B</b><small>Marquage du plan : 0 V</small></span><em>À classer</em></button>
+          <button class="wire-chip wire-yellow" data-wire="alarmcom"><i></i><span><b>Conducteur C</b><small>Marquage : COM — alarme</small></span><em>À classer</em></button>
+          <button class="wire-chip wire-blue" data-wire="alarmnf"><i></i><span><b>Conducteur D</b><small>Marquage : NF — alarme</small></span><em>À classer</em></button>
+          <button class="wire-chip wire-green" data-wire="tampercom"><i></i><span><b>Conducteur E</b><small>Marquage : COM — protection</small></span><em>À classer</em></button>
+          <button class="wire-chip wire-purple" data-wire="tampernf"><i></i><span><b>Conducteur F</b><small>Marquage : NF — protection</small></span><em>À classer</em></button>
+        </div>
+        <div class="function-targets">
+          <button class="target-box" data-target="pplus"><span class="target-symbol">＋</span><b>Alimentation positive</b><small>Entrée positive du détecteur</small><em>Déposer ici</em></button>
+          <button class="target-box" data-target="pminus"><span class="target-symbol">−</span><b>Alimentation 0 V</b><small>Retour de l’alimentation</small><em>Déposer ici</em></button>
+          <button class="target-box" data-target="alarmcom"><span class="target-symbol">A</span><b>Contact d’alarme — COM</b><small>Commun du relais d’alarme</small><em>Déposer ici</em></button>
+          <button class="target-box" data-target="alarmnf"><span class="target-symbol">A</span><b>Contact d’alarme — NF</b><small>Contact normalement fermé</small><em>Déposer ici</em></button>
+          <button class="target-box" data-target="tampercom"><span class="target-symbol">P</span><b>Autoprotection — COM</b><small>Commun du contact de protection</small><em>Déposer ici</em></button>
+          <button class="target-box" data-target="tampernf"><span class="target-symbol">P</span><b>Autoprotection — NF</b><small>Contact de protection normalement fermé</small><em>Déposer ici</em></button>
+        </div>
+      </div>
+      <div class="status-row"><div id="class-status" class="status-box" role="status" aria-live="polite">Sélectionne un conducteur, puis sa fonction correspondante.</div><div class="progress-wrap"><div class="progress-label"><span>Identification</span><b id="class-progress">0 / 6</b></div><div class="progress-track"><div id="class-fill" class="progress-fill"></div></div></div></div>
+      <div class="action-row"><button id="reset-classification" class="btn btn-secondary" type="button">Recommencer l’identification</button></div>
+      <p class="notice"><strong>Important :</strong> les couleurs servent uniquement à distinguer les fils dans l’activité. Les marquages fonctionnels proviennent du plan simplifié du détecteur ; ils doivent toujours être vérifiés dans la notice du modèle réel.</p>
+    </section>
+
+    <section class="lesson-card">
+      <div class="section-heading"><div><p class="eyebrow">2 · COMPRENDRE LA TRANSITION</p><h2>Pourquoi parle-t-on de quatre conducteurs ?</h2></div></div>
+      <div class="explain-grid">
+        <article><span class="big-number">2</span><h3>Conducteurs d’alimentation</h3><p>Ils apportent l’énergie nécessaire au fonctionnement du détecteur : une alimentation positive et un retour 0 V dans le modèle représenté.</p></article>
+        <article><span class="big-number orange">2</span><h3>Conducteurs de boucle surveillée</h3><p>Ils représentent la liaison de surveillance. Dans certains équipements, le fabricant prévoit une architecture dans laquelle les fonctions d’alarme et d’autoprotection sont supervisées ensemble.</p></article>
+      </div>
+      <p class="notice warning-notice"><strong>Attention :</strong> il n’existe pas de conversion 6 fils vers 4 fils valable pour tous les détecteurs. Si la notice exige une entrée d’autoprotection séparée, il faut la conserver et utiliser une centrale compatible. Ne jamais supprimer ni shunter cette protection.</p>
+    </section>
+
+    <section class="workbench">
+      <div class="section-heading"><div><p class="eyebrow">3 · ACTIVITÉ PRATIQUE</p><h2>Relie le schéma fonctionnel à quatre conducteurs</h2><p class="section-lead">Cet exercice représente uniquement le cas où le fabricant autorise une boucle combinée alarme + autoprotection. Relie les quatre fonctions équivalentes.</p></div><span class="step-chip">4 liaisons</span></div>
+      <div class="status-row"><div id="wire-status" class="status-box" role="status" aria-live="polite">Commence par la borne +V du panneau de contrôle.</div><div class="progress-wrap"><div class="progress-label"><span>Chemin complété</span><b id="wire-progress">0 / 4</b></div><div class="progress-track"><div id="wire-fill" class="progress-fill"></div></div></div></div>
+      <div class="diagram-frame">
+        <div class="diagram-caption"><span>Modèle logique 2D — 4 conducteurs</span><span class="live-indicator"><i></i> Mode apprentissage</span></div>
+        <svg id="four-wire-diagram" viewBox="0 0 1000 430" role="group" aria-label="Schéma fonctionnel quatre conducteurs avec alimentation et boucle combinée approuvée">
+          <defs>
+            <linearGradient id="sourceGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1b4974"/><stop offset="1" stop-color="#112a46"/></linearGradient>
+            <linearGradient id="deviceGrad" x1="0" x2="1"><stop offset="0" stop-color="#edf5ff"/><stop offset="1" stop-color="#dbeaff"/></linearGradient>
+            <linearGradient id="loopGrad" x1="0" x2="1"><stop offset="0" stop-color="#fff1df"/><stop offset="1" stop-color="#ffe0bd"/></linearGradient>
+          </defs>
+          <rect class="source-shape" x="30" y="95" width="210" height="230" rx="20"/>
+          <text x="135" y="126" text-anchor="middle" class="svg-white svg-title">CENTRALE</text>
+          <text x="135" y="148" text-anchor="middle" class="svg-muted">Bornes fonctionnelles</text>
+          <text x="55" y="190" class="svg-white svg-label">+V</text><circle class="port" data-port="src-plus" cx="220" cy="185" r="10" tabindex="0" role="button" aria-label="Borne +V de la centrale"/>
+          <text x="55" y="237" class="svg-white svg-label">0 V</text><circle class="port" data-port="src-minus" cx="220" cy="232" r="10" tabindex="0" role="button" aria-label="Borne 0 volt de la centrale"/>
+          <text x="55" y="284" class="svg-white svg-label">Boucle A</text><circle class="port" data-port="src-a" cx="220" cy="279" r="10" tabindex="0" role="button" aria-label="Borne A de la boucle surveillée"/>
+          <text x="55" y="310" class="svg-muted">Boucle B</text><circle class="port" data-port="src-b" cx="220" cy="305" r="10" tabindex="0" role="button" aria-label="Borne B de la boucle surveillée"/>
+
+          <rect class="device-shape" x="720" y="72" width="250" height="275" rx="21"/>
+          <text x="845" y="105" text-anchor="middle" class="svg-dark svg-title">DÉTECTEUR</text>
+          <text x="845" y="127" text-anchor="middle" class="svg-small">Architecture 4 fils</text>
+          <rect class="supply-shape" x="750" y="150" width="190" height="73" rx="13"/>
+          <text x="845" y="177" text-anchor="middle" class="svg-dark svg-label">ALIMENTATION</text>
+          <text x="845" y="198" text-anchor="middle" class="svg-small">+V et 0 V</text>
+          <circle class="port" data-port="dev-plus" cx="720" cy="173" r="10" tabindex="0" role="button" aria-label="Entrée positive du détecteur"/>
+          <circle class="port" data-port="dev-minus" cx="720" cy="207" r="10" tabindex="0" role="button" aria-label="Entrée 0 volt du détecteur"/>
+          <rect class="loop-shape" x="750" y="245" width="190" height="78" rx="13"/>
+          <text x="845" y="272" text-anchor="middle" class="svg-dark svg-label">BOUCLE SURVEILLÉE</text>
+          <text x="845" y="292" text-anchor="middle" class="svg-small">Alarme + autoprotection</text>
+          <text x="845" y="308" text-anchor="middle" class="svg-tiny">si autorisé par la notice</text>
+          <circle class="port" data-port="dev-a" cx="720" cy="268" r="10" tabindex="0" role="button" aria-label="Entrée A de la boucle combinée"/>
+          <circle class="port" data-port="dev-b" cx="720" cy="303" r="10" tabindex="0" role="button" aria-label="Entrée B de la boucle combinée"/>
+
+          <rect class="rule-box" x="330" y="10" width="300" height="58" rx="14"/>
+          <text x="480" y="33" text-anchor="middle" class="svg-dark svg-title">CONDITION DU MODÈLE</text>
+          <text x="480" y="52" text-anchor="middle" class="svg-note">Boucle commune autorisée par la notice</text>
+          <g id="wires-layer"></g>
+          <text x="500" y="390" text-anchor="middle" class="svg-footer">Schéma fonctionnel abstrait : ne remplace jamais le plan constructeur du détecteur et de la centrale.</text>
+        </svg>
+      </div>
+      <div class="legend"><span><i class="legend-dot blue-dot"></i>Alimentation</span><span><i class="legend-dot orange-dot"></i>Boucle surveillée</span><span><i class="legend-dot green-dot"></i>Liaison validée</span></div>
+      <div class="action-row"><button id="reset-wiring" class="btn btn-secondary" type="button">Recommencer le câblage</button><button id="validate-wiring" class="btn btn-primary" type="button" disabled>Valider le schéma</button></div>
+      <div id="final-result" class="result-panel" aria-live="polite">Les quatre liaisons doivent être terminées pour valider le modèle.</div>
+    </section>
+
+    <section class="lesson-card quiz-card">
+      <div class="section-heading"><div><p class="eyebrow">4 · VÉRIFIER</p><h2>Mini-évaluation</h2></div><span class="step-chip">3 questions</span></div>
+      <form id="quiz-form">
+        <fieldset><legend>1. Quelles sont les deux fonctions des conducteurs d’alimentation ?</legend><label><input type="radio" name="q1" value="a"> Apporter l’énergie au détecteur</label><label><input type="radio" name="q1" value="b"> Remplacer les contacts de protection</label></fieldset>
+        <fieldset><legend>2. Les deux conducteurs d’autoprotection peuvent-ils être supprimés lors d’une conversion ?</legend><label><input type="radio" name="q2" value="a"> Oui, dans tous les cas</label><label><input type="radio" name="q2" value="b"> Non, la protection doit être conservée selon la notice</label></fieldset>
+        <fieldset><legend>3. Que faut-il vérifier avant d’utiliser une architecture à quatre conducteurs ?</legend><label><input type="radio" name="q3" value="a"> La documentation du détecteur et la compatibilité de la centrale</label><label><input type="radio" name="q3" value="b"> Seulement la couleur des fils</label></fieldset>
+        <div class="action-row"><button class="btn btn-primary" type="submit">Corriger mes réponses</button><span id="quiz-score" class="quiz-score" aria-live="polite"></span></div>
+      </form>
+    </section>
+
+    <section class="lesson-card recap-card"><p class="eyebrow">SYNTHÈSE</p><h2>Les trois points à retenir</h2><ol><li>Un détecteur à six conducteurs peut présenter des fils d’alimentation, un contact d’alarme et un contact d’autoprotection.</li><li>Une représentation à quatre conducteurs peut associer l’alimentation à une boucle surveillée commune, uniquement si le fabricant le prévoit.</li><li>La sécurité et l’autoprotection ne doivent jamais être supprimées pour réduire le nombre de fils.</li></ol></section>
+    <footer class="page-footer">Support pédagogique hors ligne · Première S.A.S. · TurboOctet</footer>
+  </main>
+</body>
+</html>
